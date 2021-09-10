@@ -72,4 +72,61 @@ We need to perform the following actions:
 * Select the tokenizer for the target language using the **T.L. Tokenizer** list.
 * Press the button **Calculate** to start the calculation of the metrics.
 
-After the calculation (when the Calculate button is released), go to the 
+After the calculation (when the Calculate button is released), go to the tab **Results**:
+
+![](https://github.com/aoliverg/imageswiki/blob/main/MTUOC-eval-GUI-3.PNG)
+
+The results can be copied to the clipboard using the button **Copy to clipboard**.
+
+## Running the command line version
+
+To run and get the help of the command line version you should write in the terminal:
+
+```
+python3 MTUOC-eval.py -h
+```
+
+or (in Windows):
+
+```
+MTUOC-eval.exe -h
+```
+
+The help of the program is shown:
+
+```
+MTUOC script for automatic machine translation evaluation. Available measures: BLEU, NIST, WER
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --tokenizer TOKENIZER
+                        The tokenizer to be used.
+  --refs REFS           The file with the reference segments. Multiple references per segment can be used. They should
+                        be separated by a tabulator
+  --hyp HYP             The target language.
+  --BLEU                Calculate BLEU.
+  --NIST                Calculate NIST.
+  --WER                 Calculate WER.
+  --ED                  Calculate Edit Distant percent.
+  --TER                 Calculate TER (using termcom).
+```
+
+If we don't indicate any measure, all of them will be calculated:
+
+```
+python3 MTUOC-eval.py --refs eval.es --hyp eval.en-Marian.es --tokenizer MTUOC_tokenizer_spa.py
+BLEU:      0.4181
+NIST:      8.381
+WER:       0.4393
+%EdDist:   36.98
+TER:       0.4134
+```
+
+If we want to get only BLEU and TER we can write:
+
+```
+python3 MTUOC-eval.py --refs eval.es --hyp eval.en-Marian.es --tokenizer MTUOC_tokenizer_spa.py --BLEU --WER
+BLEU:      0.4181
+WER:       0.4393
+```
+
