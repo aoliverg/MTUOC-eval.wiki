@@ -98,39 +98,43 @@ And in the **Detailed tab** the source segment (if a source file is selected, ot
 
 ![](https://github.com/aoliverg/imageswiki/blob/main/MTUOC-eval-excel.detailed.PNG)
 
+A text file is also created. The text file contains all the information of the detailed tab of the Excel file separated by tabulators:
 
+```
+IDENT.	Source.	Reference	Hyphotesis	DIFF.	BLEU	NIST	WER	TER	EditDistance
+1	The Observatory is the only institution of its kind in the Latin American region, and Colombia has even been invited to turn it into a regional observatory.	El OAG es el único de estas características en la región e incluso se ha invitado a Colombia a convertirlo en un Observatorio regional.	The Observatory is the only institution of its kind in the Latin American region, and Colombia has even been invited to turn it into a regional observatory.	El OA̶G̶b̲s̲e̲r̲v̲a̲t̲o̲r̲i̲o̲ es e̶la̲ único̶a̲ ̲i̲n̲s̲t̲i̲t̲u̲c̲i̲ó̲n̲ de e̶su̲t̶a̶s̶ c̶a̶r̶a̶c̶t̶e̶r̶í̶s̶tip̲o̲c̶a̶s̶ en la región d̲e A̲m̲é̲r̲i̲c̲a̲ ̲L̲a̲t̲ina̲,̲ ̲y̲c̶l̶u̶s̶o̶ se ha invitado a Colombia a convertirlo en un O̶o̲bservatorio regional.	0.3593	2.887	0.48	41.38	0.44
+```
 
 ## Running the command line version
 
 To run and get the help of the command line version you should write in the terminal:
 
 ```
-python3 MTUOC-eval.py -h
-```
-
-or (in Windows):
-
-```
-MTUOC-eval.exe -h
+python3 MTUOC-eval-lite.py -h
 ```
 
 The help of the program is shown:
 
 ```
+usage: MTUOC-eval-lite.py [-h] --tokenizer TOKENIZER --refs REFS --hyp HYP [--BLEU] [--NIST] [--WER] [--ED]
+                          [--TER] [--outfile OUTFILE] [--source SOURCE]
+
 MTUOC script for automatic machine translation evaluation. Available measures: BLEU, NIST, WER
 
 optional arguments:
   -h, --help            show this help message and exit
   --tokenizer TOKENIZER
                         The tokenizer to be used.
-  --refs REFS           The file with the reference segments. Multiple references per segment can be used. They should
-                        be separated by a tabulator
+  --refs REFS           The file with the reference segments. Multiple references per segment can be used.
+                        They should be separated by a tabulator
   --hyp HYP             The target language.
   --BLEU                Calculate BLEU.
   --NIST                Calculate NIST.
   --WER                 Calculate WER.
   --ED                  Calculate Edit Distant percent.
   --TER                 Calculate TER (using termcom).
+  --outfile OUTFILE     The Excel and tabbed text file with the segment values.
+  --source SOURCE       The file with the source segments (only needed to create the output file).
 ```
 
 If we don't indicate any measure, all of them will be calculated:
@@ -152,3 +156,5 @@ BLEU:      0.4181
 WER:       0.4393
 ```
 
+If we indicate an output file with --outfile option, an Excel and text file will be created as in the version with GUI. If we want to include the source segments we should indicate the source file with the --source option.
+ 
