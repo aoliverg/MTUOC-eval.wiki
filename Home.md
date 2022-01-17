@@ -36,8 +36,8 @@ To calculate the TER metric, MTUOC-eval uses [tercom](https://github.com/jhclark
 
 MTUOC-eval is distributed in two versions:
 
-* Command line version (MTUOC-eval.py and MTUOC-eval.exe)
-* Graphical user interface version (MTUOC-eval-GUI.py and MTUOC-eval-GUI.exe)
+* Command line version (MTUOC-eval-lite.py)
+* Graphical user interface version (MTUOC-eval.py). This is the one provided in the Windows executable version.
 
 ## Configuration of MTUOC-eval
 
@@ -58,6 +58,8 @@ Round:
   rwer: 4
   red: 2
   rter: 4
+#reference selection measure
+#one of bleu, nist, wer, ed, ter
 #For GUI version:
 Filepath:
   path_in: .
@@ -68,22 +70,35 @@ Tokenizers:
 
 ## Running the graphical user interface version
 
-To start the GUI version double-click on the MTUOC-eval-GUI.py or MTUOC-eval-GUI.exe from the file browser. The programs can also be started from the terminal. Once started, the following user interface is shown:
+To start the GUI version double-click on the MTUOC-eval-GUI.py (MTUOC-eval-GUI.exe if you're using the Windows executableversion) from the file browser. The programs can also be started from the terminal. Once started, the following user interface is shown:
 
-![](https://github.com/aoliverg/imageswiki/blob/main/MTUOC-eval-GUI.PNG)
+![](https://github.com/aoliverg/imageswiki/blob/main/MTUOC-eval.PNG)
 
 We need to perform the following actions:
 
 * Select the reference translations using the **Select References** button.
 * Select the machine translated segments using the button **Select Hypothesis** button.
 * Select the tokenizer for the target language using the **T.L. Tokenizer** list.
+* Tick the check box **Detailed results" if you want to perform detailed calculation on each segment. This will create a MS Excel and a tabbed text file with the detailed results. Please, keep in mind that calculating the metrics separately for each segment is a slow process.
+* Use the **Select Detailed** button to select the name of the file containing the detailed results. Both Excel and text file will hold the same name with different extensions.
+* Use the **Select Source** button to select the file containing the source language segments if you want to include them in the detailed file.
 * Press the button **Calculate** to start the calculation of the metrics.
 
 After the calculation (when the Calculate button is released), go to the tab **Results**:
 
-![](https://github.com/aoliverg/imageswiki/blob/main/MTUOC-eval-GUI-3.PNG)
+![](https://github.com/aoliverg/imageswiki/blob/main/MTUOC-eval-results.PNG)
 
 The results can be copied to the clipboard using the button **Copy to clipboard**.
+
+If the detailed check box is selected, an Excel file with two tabs is created. In the **All tab** the global values are shown:
+
+![](https://github.com/aoliverg/imageswiki/blob/main/MTUOC-eval-excel.all.PNG)
+
+And in the **Detailed tab** the source segment (if a source file is selected, otherwise this column is empty), the reference, the machine translated segment, the differences between the reference and the machine translated segment and the figures for the metrics are presented:
+
+![](https://github.com/aoliverg/imageswiki/blob/main/MTUOC-eval-excel.detailed.PNG)
+
+
 
 ## Running the command line version
 
